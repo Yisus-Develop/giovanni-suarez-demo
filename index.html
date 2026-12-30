@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giovanni Suárez — One Take | New York singer-songwriter</title>
+<meta name="description" content="One Take — the music of Giovanni Suárez, New York singer-songwriter. Scrub the GS Sessions film, watch the takes, hear “Virgen María” and read his story.">
+<meta name="theme-color" content="#070707">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yisus-develop.github.io/giovanni-suarez-demo/">
+<meta property="og:title" content="Giovanni Suárez — One Take">
+<meta property="og:description" content="Pop/rock with a Latin pulse. Scrub the GS Sessions film, watch the takes and hear “Virgen María”.">
+<meta property="og:image" content="https://yisus-develop.github.io/giovanni-suarez-demo/assets/photo-gs-wide.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Giovanni Suárez — One Take">
+<meta name="twitter:description" content="Pop/rock with a Latin pulse. Scrub the GS Sessions film, watch the takes and hear “Virgen María”.">
+<meta name="twitter:image" content="https://yisus-develop.github.io/giovanni-suarez-demo/assets/photo-gs-wide.jpg">
+<link rel="icon" type="image/png" href="assets/mark-white.png">
+<link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="styles.css?v=29">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Giovanni Suárez","jobTitle":"Singer-songwriter, guitarist and composer","email":"gsmail@me.com","address":{"@type":"PostalAddress","addressLocality":"New York"},"alumniOf":{"@type":"CollegeOrUniversity","name":"NYU Steinhardt"},"knowsAbout":["Pop rock","Latin music","Guitar","Logic Pro"],"sameAs":["https://www.youtube.com/@GiovanniSuarezMusic"],"subjectOf":[{"@type":"VideoObject","name":"La Política — GS Sessions","url":"https://www.youtube.com/watch?v=ymW__pb0B0Q"},{"@type":"VideoObject","name":"Memories","url":"https://www.youtube.com/watch?v=NF6YNZaw1b0"},{"@type":"VideoObject","name":"Digital Rock","url":"https://www.youtube.com/watch?v=u3Ewc1Vacf4"}]}
+</script>
+</head>
+<body class="is-locked">
+
+<a class="skip" href="#takes">Skip to the takes</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="pick" id="pick" aria-hidden="true">
+  <svg viewBox="0 0 32 34">
+    <path class="pick__body" d="M16 1.8C22.4 1.8 28.7 5.7 29.5 11.7 30.5 18.9 23.5 26.6 16 32.3 8.5 26.6 1.5 18.9 2.5 11.7 3.3 5.7 9.6 1.8 16 1.8Z"/>
+    <path class="pick__bevel" d="M16 6C20.7 6 25 8.7 25.6 12.5 26.3 17.5 21.7 23 16 27.2 10.3 23 5.7 17.5 6.4 12.5 7 8.7 11.3 6 16 6Z"/>
+  </svg>
+</div>
+
+<!-- ═══ Film leader / loader ═══ -->
+<div class="leader" id="leader" role="dialog" aria-modal="true" aria-label="Play a key to enter — Giovanni Suárez">
+  <div class="leader__top"><span>Giovanni Suárez</span><span>New York</span></div>
+  <div class="leader__mid">
+    <div class="piano" id="piano" aria-hidden="true">
+      <div class="piano__keys" id="pianoKeys"></div>
+    </div>
+    <span class="piano__label" id="pianoLabel">Loading the take</span>
+  </div>
+  <div class="leader__bot">
+    <span id="leaderLoad">Loading the take</span>
+    <span>One take</span>
+  </div>
+</div>
+
+<!-- ═══ Nav ═══ -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#watch" aria-label="Giovanni Suárez — top"><img src="assets/logo-white.png" alt=""></a>
+  <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="nav__menu-ico" aria-hidden="true"><i></i><i></i></span>Menu</button>
+</header>
+
+<!-- Overlay menu -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
+  <div class="menu__top">
+    <img src="assets/logo-white.png" alt="Giovanni Suárez" class="menu__mark">
+    <button class="menu__close" id="menuClose" type="button" aria-label="Close menu">Close ✕</button>
+  </div>
+  <nav class="menu__links" aria-label="Site">
+    <a href="#takes">Takes</a>
+    <a href="#story">Story</a>
+    <a href="#lessons">Lessons</a>
+    <a href="#services">Services</a>
+    <a href="#rolls">Photos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="menu__foot">
+    <a href="https://www.youtube.com/@GiovanniSuarezMusic" target="_blank" rel="noopener">YouTube ↗</a>
+    <a href="mailto:gsmail@me.com">gsmail@me.com</a>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══ 01 · WATCH THE FILM (scroll-scrubbed sequence) ═══ -->
+<section class="film" id="watch" aria-label="Giovanni Suárez — One Take">
+  <div class="film__stage">
+    <canvas class="film__canvas" id="filmCanvas" role="img" aria-label="Giovanni Suárez performing La Política in one take, GS Sessions"></canvas>
+    <div class="film__shade" aria-hidden="true"></div>
+
+
+
+    <div class="film__main" id="filmMain">
+      <h1 class="film__title" id="filmTitle" aria-label="Giovanni Suárez">
+        <span class="film__line"><span>Giovanni</span></span>
+        <span class="film__line film__line--2"><span>Suárez</span></span>
+      </h1>
+      <div class="film__intro" id="filmIntro">
+        <p class="film__sub">New York singer-songwriter and guitarist. Pop/rock with a Latin pulse — songs about hope, home, and everything in between.</p>
+        <div class="film__cta">
+          <button class="btn btn--paper" id="heroPlay" type="button" data-play-audio data-label-play="Play “Virgen María”" data-label-pause="Pause preview">Play “Virgen María”</button>
+          <button class="btn btn--ghost" type="button" data-open-video="ymW__pb0B0Q" data-title="La Política — GS Sessions, 2023">Watch GS Sessions</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="film__end" id="filmEnd" aria-hidden="true" inert>
+      <p class="film__end-k">La Política · GS Sessions · 2023</p>
+      <p class="film__end-t">
+        <span class="line"><span>One take.</span></span>
+        <span class="line"><span>No playback.</span></span>
+        <span class="line"><span>No retakes.</span></span>
+      </p>
+      <button class="btn btn--paper" type="button" data-open-video="ymW__pb0B0Q" data-title="La Política — GS Sessions, 2023">Watch the full take</button>
+    </div>
+
+    <div class="film__hud film__hud--bottom">
+      <span class="film__hint" id="filmHint"><i aria-hidden="true"></i>Scroll to play the take</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 02 · THE PULSE (floating words) ═══ -->
+<section class="pulse" id="pulse" aria-label="What the songs are made of">
+  <div class="pulse__stage">
+    <video class="pulse__bg" id="pulseBg" data-src="assets/prev-lisbon.mp4" poster="assets/photo-lisbon-tram.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+    <div class="pulse__words" id="words" aria-hidden="true">
+      <span class="word word--fill" data-lane="0" data-speed="1.15" data-size="10" data-x="0" data-rot="-2">Virgen María</span>
+      <span class="word word--fill" data-lane="0" data-speed="1.15" data-size="10" data-x="50" data-rot="1.5">La Política</span>
+      <span class="word word--out" data-lane="1" data-speed="-0.8" data-size="6.6" data-x="8" data-rot="1.5">Memories</span>
+      <span class="word word--out" data-lane="1" data-speed="-0.8" data-size="6.6" data-x="60" data-rot="-1">Digital Rock</span>
+      <span class="word word--chip" data-lane="2" data-speed="0.95" data-size="6" data-x="0" data-rot="-3">Pop / rock</span>
+      <span class="word word--chip" data-lane="2" data-speed="0.95" data-size="6" data-x="52" data-rot="2">Since 2007</span>
+      <span class="word word--fill" data-lane="3" data-speed="-1.3" data-size="10" data-x="4" data-rot="2">Hope</span>
+      <span class="word word--fill" data-lane="3" data-speed="-1.3" data-size="10" data-x="56" data-rot="-1.5">Home</span>
+      <span class="word word--out" data-lane="4" data-speed="0.85" data-size="7" data-x="0" data-rot="-2">Guitar</span>
+      <span class="word word--out" data-lane="4" data-speed="0.85" data-size="7" data-x="54" data-rot="2">New York</span>
+      <span class="word word--fill" data-lane="5" data-speed="-1.6" data-size="9.2" data-x="2" data-rot="1.5">Latin pulse</span>
+      <span class="word word--fill" data-lane="5" data-speed="-1.6" data-size="9.2" data-x="53" data-rot="-2">No playback</span>
+      <span class="word word--out" data-lane="6" data-speed="1.4" data-size="7.2" data-x="10" data-rot="-1.5">I Need You</span>
+      <span class="word word--out" data-lane="6" data-speed="1.4" data-size="7.2" data-x="58" data-rot="2">No retakes</span>
+      <span class="word word--fill" data-lane="7" data-speed="-0.7" data-size="5.6" data-x="0" data-rot="1.5">Lisboa · 2023</span>
+      <span class="word word--fill" data-lane="7" data-speed="-0.7" data-size="5.6" data-x="55" data-rot="-1">Fuerteventura</span>
+    </div>
+    <div class="pulse__cap">
+      <span class="k">The pulse</span>
+      <p>Guitar, voice and Logic Pro — the pulse under the songs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 · THE TAKES (pinned horizontal reel) ═══ -->
+<section class="takes" id="takes" aria-label="The takes">
+  <div class="takes__head">
+    <span class="k">The takes</span>
+    <span class="takes__count"><i id="takeIdx">01</i> / 05</span>
+  </div>
+  <div class="takes__track" id="takesTrack">
+
+    <article class="take take--audio" data-i="0">
+      <figure class="take__media take__media--cover">
+        <img src="assets/cover-virgen.jpg" alt="Virgen María — cover art" width="800" height="800">
+        <figcaption class="take__badge">Plays on this page</figcaption>
+      </figure>
+      <div class="take__info">
+        <h2 class="take__title">Virgen María</h2>
+        <p class="take__meta">Single · Preview 0:36 · From the archive</p>
+        <p class="take__desc">The first track from the album — and the only one that plays right here. Hit play, then scroll up: the floating words pulse with the bass.</p>
+        <div class="take__act">
+          <button class="btn btn--paper" type="button" data-play-audio data-label-play="Play preview" data-label-pause="Pause preview">Play preview</button>
+          <span class="take__note">Audio-reactive words</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="take" data-i="1">
+      <figure class="take__media take__media--video">
+        <video data-src="assets/prev-lisbon.mp4" poster="assets/photo-lisbon-tram.jpg" width="640" height="360" muted loop playsinline preload="none" data-parallax role="img" aria-label="Film loop: a red tram crossing a street in Lisbon"></video>
+        <figcaption class="take__badge">Film loop · Lisbon</figcaption>
+      </figure>
+      <div class="take__info">
+        <h2 class="take__title">Memories</h2>
+        <p class="take__meta">Lisbon · 2023 · Original composition</p>
+        <p class="take__desc">An original piece made in Logic Pro, filmed in Lisbon. Old-town melancholy and open sky.</p>
+        <div class="take__act">
+          <button class="btn btn--paper" type="button" data-open-video="NF6YNZaw1b0" data-title="Memories — Lisbon, 2023">Watch the video</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="take" data-i="2">
+      <figure class="take__media take__media--video">
+        <video data-src="assets/take-live.mp4" poster="assets/photo-gs-close.jpg" width="1280" height="720" muted loop playsinline preload="none" data-parallax role="img" aria-label="Film loop: Giovanni Suárez performing La Política in one black-and-white take"></video>
+        <figcaption class="take__badge">GS Sessions · one take</figcaption>
+      </figure>
+      <div class="take__info">
+        <h2 class="take__title">La Política</h2>
+        <p class="take__meta">GS Sessions · 2023 · Live take</p>
+        <p class="take__desc">One black-and-white take, voice and guitar up front. Exactly as it was played: no retakes, no overdubs.</p>
+        <div class="take__act">
+          <button class="btn btn--paper" type="button" data-open-video="ymW__pb0B0Q" data-title="La Política — GS Sessions, 2023">Watch the video</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="take" data-i="3">
+      <figure class="take__media take__media--video">
+        <video data-src="assets/prev-fuerte.mp4" poster="assets/photo-fuerte-sea.jpg" width="640" height="360" muted loop playsinline preload="none" data-parallax role="img" aria-label="Film loop: turquoise waves against the coast of Fuerteventura"></video>
+        <figcaption class="take__badge">Film loop · Fuerteventura</figcaption>
+      </figure>
+      <div class="take__info">
+        <h2 class="take__title">Digital Rock</h2>
+        <p class="take__meta">Fuerteventura · 2023 · Instrumental</p>
+        <p class="take__desc">Electronic instrumental rock built with Logic Pro, EZbass, Analog Dreams, Neutron 4 and Ozone 10, with Fuerteventura's rocks and sea as the landscape.</p>
+        <div class="take__act">
+          <button class="btn btn--paper" type="button" data-open-video="u3Ewc1Vacf4" data-title="Digital Rock — Fuerteventura, 2023">Watch the video</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="take take--archive" data-i="4">
+      <figure class="take__media take__media--cover">
+        <img src="assets/cover-everyend.jpg" alt="Every End Is A Beginning — cover art" loading="lazy" decoding="async" width="800" height="800">
+        <figcaption class="take__badge">No video yet</figcaption>
+      </figure>
+      <div class="take__info">
+        <h2 class="take__title">Every End Is A Beginning</h2>
+        <p class="take__meta">From the archive · 2007 · First collection</p>
+        <p class="take__desc">Recorded at SOR Recording Studios (New York) with engineer Adam Reich.</p>
+        <div class="take__act">
+          <span class="take__note take__note--dim">Streaming soon</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+  <div class="takes__bar"><span id="takesBar"></span></div>
+</section>
+
+<!-- ═══ 04 · STORY (paper section) ═══ -->
+<section class="story" id="story" aria-label="Story">
+  <div class="story__wrap">
+    <div class="story__left">
+      <span class="k k--dark">The story</span>
+      <h2 class="story__title">From<br>Colombia<br>to New York</h2>
+      <div class="story__year" id="storyYear">15</div>
+      <div class="story__label" id="storyLabel">The first chord</div>
+      <div class="story__media" id="storyMedia" aria-hidden="true">
+        <img src="assets/photo-gs-guitar.jpg" alt="" data-step="0" class="is-active">
+        <img src="assets/photo-gs-profile.jpg" alt="" data-step="1" loading="lazy" decoding="async">
+        <img src="assets/cover-everyend.jpg" alt="" data-step="2" loading="lazy" decoding="async">
+        <img src="assets/photo-lisbon-tram.jpg" alt="" data-step="3" loading="lazy" decoding="async">
+        <img src="assets/photo-gs-hands.jpg" alt="" data-step="4" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <ol class="story__steps" id="storySteps">
+      <li class="step is-active" data-year="15" data-label="The first chord">
+        <h3>The first chord</h3>
+        <p>Guitar, piano and MIDI in high school. And his first song: “I Need You”.</p>
+      </li>
+      <li class="step" data-year="2004" data-label="NYU Steinhardt">
+        <h3>B.M. in Music Technology — NYU Steinhardt</h3>
+        <p>Sound engineering, composition and music technology at New York University.</p>
+      </li>
+      <li class="step" data-year="2007" data-label="Every End Is A Beginning">
+        <h3>“Every End Is A Beginning”</h3>
+        <p>His first collection, recorded at SOR Recording Studios (New York) with engineer Adam Reich.</p>
+      </li>
+      <li class="step" data-year="2023" data-label="Three takes, two cities">
+        <h3>Three takes, two cities</h3>
+        <p>Original compositions and live sessions produced in Logic Pro, filmed in Lisbon and Fuerteventura.</p>
+      </li>
+      <li class="step" data-year="Now" data-label="New York, writing and teaching">
+        <h3>New York, writing and teaching</h3>
+        <p>New songs on the way and, very soon, private guitar and ukulele lessons for beginners.</p>
+      </li>
+    </ol>
+  </div>
+  <figure class="story__quote">
+    <blockquote>“The most important thing is to keep doing what you love. You never know what might happen.”</blockquote>
+    <figcaption>Giovanni Suárez — La Factoría del Ritmo, 2007 (translated from Spanish)</figcaption>
+  </figure>
+</section>
+
+<!-- ═══ 05 · LESSONS (priority) ═══ -->
+<section class="teach" id="lessons" aria-labelledby="lessonsTitle">
+  <div class="teach__wrap">
+    <div class="teach__copy">
+      <span class="teach__flag">Enrollment opening soon</span>
+      <h2 class="teach__title" id="lessonsTitle">Guitar &amp; ukulele lessons</h2>
+      <p class="teach__sub">One-to-one lessons for beginners, from scratch — chords, rhythm and your first songs, at your own pace.</p>
+      <ul class="teach__list">
+        <li>For beginners, from scratch</li>
+        <li>60-minute sessions, one to one</li>
+        <li>In New York and online</li>
+        <li>Guitar or ukulele</li>
+      </ul>
+    </div>
+    <span class="note note--a" aria-hidden="true">♪</span>
+    <span class="note note--b" aria-hidden="true">♫</span>
+    <span class="note note--c" aria-hidden="true">♩</span>
+    <span class="note note--d" aria-hidden="true">♬</span>
+    <div class="teach__signup">
+      <span class="teach__k">Join the waitlist</span>
+      <p>Be first to know when enrollment opens — no payment now.</p>
+      <form class="form form--stack" id="lessonsForm" novalidate>
+        <label class="field"><span>Email</span><input type="email" name="email" placeholder="you@email.com" required aria-describedby="lessonsErr"></label>
+        <button class="btn btn--paper" type="submit">Join the waitlist</button>
+        <p class="form__err" id="lessonsErr" role="alert" hidden>Please enter a valid email.</p>
+        <p class="form__ok" id="lessonsOk" role="status" hidden>You're on the list. We'll write when lessons open.</p>
+      </form>
+      <p class="teach__alt">Prefer to write directly? <a href="mailto:gsmail@me.com?subject=Lessons%20waitlist">gsmail@me.com</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 06 · PHOTOS ═══ -->
+<section class="rolls" id="rolls" aria-label="Photos">
+  <div class="rolls__head">
+    <div>
+      <span class="k">Photos</span>
+      <h2 class="rolls__title">On the road</h2>
+    </div>
+    <div class="rolls__side">
+      <p class="rolls__note">GS Sessions · Lisbon · Fuerteventura — click any frame. Drag along the neck: every fret is a note.</p>
+      <button class="reel-toggle" id="reelToggle" type="button" aria-pressed="false">Pause drift</button>
+    </div>
+  </div>
+  <div class="roadneck" id="roadneck" aria-hidden="true">
+    <div class="neck__board">
+      <span class="neck__nut"></span>
+        <span class="neck__fret" style="left:5.61%"></span>
+        <span class="neck__fret" style="left:10.91%"></span>
+        <span class="neck__fret" style="left:15.91%"></span>
+        <span class="neck__fret" style="left:20.63%"></span>
+        <span class="neck__fret" style="left:25.08%"></span>
+        <span class="neck__fret" style="left:29.29%"></span>
+        <span class="neck__fret" style="left:33.26%"></span>
+        <span class="neck__fret" style="left:37%"></span>
+        <span class="neck__fret" style="left:40.54%"></span>
+        <span class="neck__fret" style="left:43.88%"></span>
+        <span class="neck__fret" style="left:47.03%"></span>
+        <span class="neck__fret" style="left:50%"></span>
+        <span class="neck__fret" style="left:52.71%"></span>
+        <span class="neck__fret" style="left:55.46%"></span>
+        <span class="neck__fret" style="left:57.96%"></span>
+        <span class="neck__fret" style="left:60.31%"></span>
+        <span class="neck__fret" style="left:62.54%"></span>
+        <span class="neck__fret" style="left:64.64%"></span>
+        <span class="neck__fret" style="left:66.63%"></span>
+        <span class="neck__fret" style="left:68.5%"></span>
+        <span class="neck__fret" style="left:70.27%"></span>
+        <span class="neck__fret" style="left:71.94%"></span>
+        <span class="neck__fret" style="left:73.51%"></span>
+        <span class="neck__fret" style="left:75%"></span>
+        <span class="neck__inlay" style="left:18.27%"></span>
+        <span class="neck__inlay" style="left:27.19%"></span>
+        <span class="neck__inlay" style="left:35.13%"></span>
+        <span class="neck__inlay" style="left:42.21%"></span>
+        <span class="neck__inlay neck__inlay--dbl" style="left:51.36%"></span>
+        <span class="neck__inlay" style="left:59.14%"></span>
+        <span class="neck__inlay" style="left:63.59%"></span>
+        <span class="neck__inlay" style="left:67.57%"></span>
+      <div class="neck__strings">
+          <span class="neck__string"></span>
+          <span class="neck__string"></span>
+          <span class="neck__string"></span>
+          <span class="neck__string"></span>
+          <span class="neck__string"></span>
+          <span class="neck__string"></span>
+      </div>
+    </div>
+  </div>
+  <div class="reel" id="reel" aria-label="Photo strip">
+    <div class="reel__track" id="reelTrack">
+      <button class="cell" type="button" data-lightbox="assets/photo-gs-close.jpg" data-cap="GS Sessions — Direct gaze"><span class="cell__img"><img src="assets/photo-gs-close.jpg" alt="Giovanni Suárez looking at the camera with his guitar" loading="lazy" decoding="async"></span><span class="cell__cap">GS Sessions — Direct gaze</span></button>
+      <button class="cell" type="button" data-lightbox="assets/photo-lisbon-tram.jpg" data-cap="Lisbon — Memories"><span class="cell__img"><img src="assets/photo-lisbon-tram.jpg" alt="Red tram in Lisbon" loading="lazy" decoding="async"></span><span class="cell__cap">Lisbon — Memories</span></button>
+      <button class="cell" type="button" data-lightbox="assets/photo-gs-guitar.jpg" data-cap="GS Sessions — Acoustic"><span class="cell__img"><img src="assets/photo-gs-guitar.jpg" alt="Giovanni Suárez with his guitar" loading="lazy" decoding="async"></span><span class="cell__cap">GS Sessions — Acoustic</span></button>
+      <button class="cell" type="button" data-lightbox="assets/photo-fuerte-sea.jpg" data-cap="Fuerteventura — Digital Rock"><span class="cell__img"><img src="assets/photo-fuerte-sea.jpg" alt="Fuerteventura coast" loading="lazy" decoding="async"></span><span class="cell__cap">Fuerteventura — Digital Rock</span></button>
+      <button class="cell" type="button" data-lightbox="assets/photo-gs-profile.jpg" data-cap="GS Sessions — Live"><span class="cell__img"><img src="assets/photo-gs-profile.jpg" alt="Giovanni Suárez live" loading="lazy" decoding="async"></span><span class="cell__cap">GS Sessions — Live</span></button>
+      <button class="cell" type="button" data-lightbox="assets/photo-lisbon-fountain.jpg" data-cap="Lisbon — Fountain"><span class="cell__img"><img src="assets/photo-lisbon-fountain.jpg" alt="Lisbon square with fountain" loading="lazy" decoding="async"></span><span class="cell__cap">Lisbon — Fountain</span></button>
+      <button class="cell" type="button" data-lightbox="assets/photo-gs-hands.jpg" data-cap="GS Sessions — Strings"><span class="cell__img"><img src="assets/photo-gs-hands.jpg" alt="Guitar strings and chord detail" loading="lazy" decoding="async"></span><span class="cell__cap">GS Sessions — Strings</span></button>
+      <button class="cell" type="button" data-lightbox="assets/photo-fuerte-crater.jpg" data-cap="Fuerteventura — Volcano"><span class="cell__img"><img src="assets/photo-fuerte-crater.jpg" alt="Volcanic crater in Fuerteventura" loading="lazy" decoding="async"></span><span class="cell__cap">Fuerteventura — Volcano</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 07 · SERVICES ═══ -->
+<section class="services" id="services" aria-label="Services">
+  <div class="services__bg" aria-hidden="true">
+    <svg class="svc-ico svc-ico--guitar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11.9 12.1 4.514-4.514"/><path d="M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z"/><path d="m6 16 2 2"/><path d="M8.23 9.85A3 3 0 0 1 11 8a5 5 0 0 1 5 5 3 3 0 0 1-1.85 2.77l-.92.38A2 2 0 0 0 12 18a4 4 0 0 1-4 4 6 6 0 0 1-6-6 4 4 0 0 1 4-4 2 2 0 0 0 1.85-1.23z"/></svg>
+    <svg class="svc-ico svc-ico--mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12"/><path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2s-2.775-3.369-1.5-4.5"/><circle cx="16" cy="7" r="5"/></svg>
+    <svg class="svc-ico svc-ico--keys" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13v4"/><path d="M14 13v4"/><path d="M18 13v4"/><path d="M2 13h20"/><path d="M22 11.5A3.5 3.5 0 0 0 18.5 8a3.52 3.52 0 0 1-3.173-2A7 7 0 0 0 2 9v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2z"/><path d="M6 13v4"/></svg>
+    <svg class="svc-ico svc-ico--wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+  </div>
+  <div class="services__head">
+    <div>
+      <span class="k">Services</span>
+      <h2 class="services__title">Work with me</h2>
+    </div>
+    <p class="services__note">Besides his own songs and lessons, Giovanni writes and records for others.</p>
+  </div>
+  <div class="services__grid">
+    <article class="service">
+      <h3>Commissions &amp; original music</h3>
+      <p>Original pieces for artists, brands, film and creators — composed and produced in Logic Pro, from a solo guitar sketch to a full arrangement.</p>
+      <ul>
+        <li>Instrumental &amp; vocal pieces</li>
+        <li>Theme &amp; jingle length on request</li>
+        <li>Remote, worldwide</li>
+      </ul>
+      <a class="btn btn--ghost service__cta" href="mailto:gsmail@me.com?subject=Commission%20inquiry">Start a project ↗</a>
+    
+      <svg class="service__wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11.9 12.1 4.514-4.514"/><path d="M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z"/><path d="m6 16 2 2"/><path d="M8.23 9.85A3 3 0 0 1 11 8a5 5 0 0 1 5 5 3 3 0 0 1-1.85 2.77l-.92.38A2 2 0 0 0 12 18a4 4 0 0 1-4 4 6 6 0 0 1-6-6 4 4 0 0 1 4-4 2 2 0 0 0 1.85-1.23z"/></svg>
+    </article>
+    <article class="service">
+      <h3>Recording &amp; production</h3>
+      <p>Guitar, voice and Logic Pro production with the ear of a Music Technology graduate (NYU Steinhardt) — recorded, edited and mixed with Neutron 4 and Ozone 10.</p>
+      <ul>
+        <li>Guitar &amp; vocal sessions</li>
+        <li>Arrangement &amp; editing</li>
+        <li>New York or remote</li>
+      </ul>
+      <a class="btn btn--ghost service__cta" href="mailto:gsmail@me.com?subject=Recording%20%26%20production%20inquiry">Book a session ↗</a>
+    
+      <svg class="service__wm service__wm--wide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12"/><path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2s-2.775-3.369-1.5-4.5"/><circle cx="16" cy="7" r="5"/></svg>
+    </article>
+  </div>
+</section>
+
+<!-- ═══ 08 · CONTACT ═══ -->
+<section class="contact" id="contact" aria-label="Contact">
+  <div class="contact__grid">
+    <div class="contact__card">
+      <span class="k">Contact</span>
+      <h2 class="contact__title">Let's<br>talk.</h2>
+      <p class="contact__sub">Shows, collaborations, press — New York or remote.</p>
+      <form class="form" id="contactForm" novalidate>
+        <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" placeholder="What's your name?" required aria-describedby="formErr"></label>
+        <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="you@email.com" required aria-describedby="formErr"></label>
+        <label class="field field--full"><span>Message</span><textarea name="message" rows="3" placeholder="Tell me what's on your mind" required aria-describedby="formErr"></textarea></label>
+        <p class="form__err" id="formErr" role="alert" hidden>Please fill in every field with a valid email.</p>
+        <button class="btn btn--paper" type="submit">Send message</button>
+        <p class="form__ok" id="formOk" role="status" hidden>Thanks. Your message is noted — Giovanni replies in person.</p>
+      </form>
+      <p class="contact__alt">Direct: <a href="mailto:gsmail@me.com">gsmail@me.com</a> <button class="copy-btn" id="copyMail" type="button" data-copy="gsmail@me.com" aria-label="Copy email address"><span class="copy-btn__ico" aria-hidden="true"><svg class="ico-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="copy-btn__txt">Copy</span></button> · <a href="https://www.youtube.com/@GiovanniSuarezMusic" target="_blank" rel="noopener">YouTube ↗</a></p>
+    </div>
+    <aside class="facts" aria-label="Press kit">
+      <span class="k">At a glance</span>
+      <dl class="facts__list">
+        <div><dt>Based in</dt><dd>New York</dd></div>
+        <div><dt>Plays</dt><dd>Voice · guitar · piano · MIDI</dd></div>
+        <div><dt>Studio</dt><dd>Logic Pro · EZbass · Analog Dreams · Neutron 4 · Ozone 10</dd></div>
+        <div><dt>Debut</dt><dd>Every End Is A Beginning — 2007, SOR Recording Studios, NYC</dd></div>
+        <div><dt>Recent</dt><dd>Memories · La Política (GS Sessions) · Digital Rock — 2023</dd></div>
+        <div><dt>Links</dt><dd><a href="https://www.youtube.com/@GiovanniSuarezMusic" target="_blank" rel="noopener">YouTube ↗</a> · <a href="mailto:gsmail@me.com">gsmail@me.com</a></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span>© 2026 Giovanni Suárez</span>
+  <img src="assets/logo-white.png" alt="" class="foot__mark">
+  <span>One Take — interactive demo</span>
+  <button class="foot__cookies" id="cookieOpen" type="button">Cookie settings</button>
+</footer>
+
+<!-- Floating actions + mini piano -->
+<div class="fab" id="fab">
+  <div class="nudge" id="nudge" role="dialog" aria-label="Guitar and ukulele lessons" aria-hidden="true" inert>
+    <button class="nudge__x" id="nudgeClose" type="button" aria-label="Dismiss">✕</button>
+    <span class="k">Lessons · Coming soon</span>
+    <p class="nudge__t">You've got the fingers for this.</p>
+    <p class="nudge__p">Learn guitar &amp; ukulele with Giovanni — beginners welcome, in New York or online.</p>
+    <div class="nudge__row">
+      <button class="btn btn--paper btn--sm" id="nudgeJoin" type="button">Join the waitlist</button>
+      <button class="nudge__later" id="nudgeLater" type="button">Maybe later</button>
+    </div>
+  </div>
+  <div class="mini" id="mini" aria-hidden="true" inert>
+    <div class="mini__head"><span>Play a little</span><button class="mini__x" id="miniClose" type="button" aria-label="Close piano">✕</button></div>
+    <div class="mini__keys" id="miniKeys"></div>
+  </div>
+  <div class="fab__row">
+    <button class="fab__btn fab__piano" id="fabPiano" type="button" aria-expanded="false" aria-controls="mini"><span aria-hidden="true">♪</span> Play piano</button>
+    <a class="fab__btn fab__talk" id="fabTalk" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+
+<!-- Dock (only appears when audio plays) -->
+<div class="dock" id="dock" aria-label="Audio player">
+  <img class="dock__cover" src="assets/cover-virgen.jpg" alt="">
+  <div class="dock__meta"><strong id="dockTitle">Virgen María</strong><span id="dockSub">Preview · from the archive</span></div>
+  <span class="dock__eq" id="dockEq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <button class="dock__btn" id="dockToggle" type="button" aria-label="Play or pause"><span id="dockIcon">▶</span></button>
+  <div class="dock__prog"><span id="dockFill"></span></div>
+  <span class="dock__time" id="dockTime">0:00 / 0:36</span>
+  <audio id="audio" preload="metadata">
+    <source src="assets/virgen-maria.mp3" type="audio/mpeg">
+    <source src="assets/virgen-maria.ogg" type="audio/ogg">
+  </audio>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Video or photo viewer" inert>
+  <button class="modal__x" id="modalX" type="button" aria-label="Close">✕</button>
+  <div class="modal__body" id="modalBody"></div>
+  <p class="modal__cap" id="modalCap"></p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Cookie consent (appears after the intro when no choice is stored) -->
+<section class="cookie" id="cookie" role="region" aria-label="Cookie consent" aria-hidden="true" inert>
+  <div class="cookie__card">
+    <span class="k">Cookies &amp; privacy</span>
+    <p class="cookie__t">Only the essentials, unless you say otherwise.</p>
+    <p class="cookie__p">This site only sets essential browser storage — to work and to remember this choice. No cross-site tracking. You can also allow anonymous measurement: it only counts which parts of the demo get played.</p>
+    <div class="cookie__row">
+      <button class="btn btn--ghost btn--sm" id="cookieReject" type="button">Essential only</button>
+      <button class="btn btn--paper btn--sm" id="cookieAccept" type="button">Accept all</button>
+      <button class="cookie__more" id="cookieMore" type="button">Customize</button>
+    </div>
+  </div>
+</section>
+
+<!-- Cookie settings -->
+<div class="cmodal" id="cookieSettings" role="dialog" aria-modal="true" aria-labelledby="cookieSettingsTitle" aria-hidden="true" inert>
+  <div class="cmodal__box">
+    <div class="cmodal__head">
+      <span class="k">Cookie settings</span>
+      <button class="cmodal__x" id="cookieSettingsClose" type="button" aria-label="Close cookie settings">✕</button>
+    </div>
+    <h2 class="cmodal__t" id="cookieSettingsTitle">Your call, item by item.</h2>
+    <ul class="cmodal__list">
+      <li class="cmodal__item">
+        <div class="cmodal__txt"><strong>Essential</strong><span>Playback, menu and interface state, and remembering this choice. The site can't work without these.</span></div>
+        <span class="cmodal__always">Always on</span>
+      </li>
+      <li class="cmodal__item">
+        <div class="cmodal__txt"><strong>Anonymous measurement</strong><span>Which sections, takes and instruments get played, counted in aggregate. No ads, no profiles, nothing shared with third parties.</span></div>
+        <button class="cswitch" id="ckAnalytics" type="button" role="switch" aria-checked="false"><i aria-hidden="true"></i><em>Off</em></button>
+      </li>
+    </ul>
+    <p class="cmodal__note">No measurement provider is connected yet; if one is added, it will only load after you switch this on. YouTube videos load only when you press play — then YouTube's own cookies may apply.</p>
+    <div class="cookie__row">
+      <button class="btn btn--paper btn--sm" id="cookieSave" type="button">Save choices</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script src="assets/lenis.min.js"></script>
+<script src="app.js?v=31"></script>
+<script src="assets/motion.min.js"></script>
+<script src="fx.js?v=5"></script>
+</body>
+</html>
